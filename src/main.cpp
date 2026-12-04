@@ -61,8 +61,7 @@ class $modify(AutoHardestProfile, ProfilePage) {
         GJGameLevel* hardestLevel = nullptr;
         int maxWeight = -1;
 
-        // Nowa składnia Geode v5 zastępująca usunięte CCDICT_FOREACH
-        for (auto [key, level] : CCDictionaryExt<gd::string, GJGameLevel*>(levelsDict)) {
+        for (auto [key, level] : CCDictionaryExt<std::string, GJGameLevel*>(levelsDict)) {
             if (!level) continue;
 
             if (level->m_normalPercent.value() >= 100) {
@@ -92,4 +91,3 @@ class $modify(AutoHardestProfile, ProfilePage) {
         FLAlertLayer::create("Twój Hardest", message, "OK")->show();
     }
 };
-
