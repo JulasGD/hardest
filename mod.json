@@ -1,19 +1,18 @@
 {
-	"geode": "2.0.0",
+	"geode": "4.0.0",
 	"gd": {
-		"win": "2.200",
-		"android": "2.200",
-		"mac": "2.200"
+		"win": "2.208",
+		"android": "2.208"
 	},
-	"id": "julasgd.hardest",
-	"name": "Hardest",
+	"id": "twojnick.profile_hardest",
+	"name": "Profile Hardest",
 	"version": "v1.0.0",
 	"developer": "JulasGD",
-	"description": "Pokazuje najtrudniejszy ukończony poziom w profilu.",
+	"description": "Pokazuje przycisk z najtrudniejszym poziomem w profilu gracza.",
 	"dependencies": [
 		{
 			"id": "geode.node-ids",
-			"version": ">=v1.1.0",
+			"version": ">=1.18.0",
 			"importance": "required"
 		}
 	]
