@@ -4,22 +4,22 @@
 using namespace geode::prelude;
 
 class $modify(MyProfilePage, ProfilePage) {
-    void loadPageFromUserInfo(GJUserScore* score) {
-        ProfilePage::loadPageFromUserInfo(score);
+    bool init(int accountID, bool ownProfile) {
+        if (!ProfilePage::init(accountID, ownProfile)) return false;
 
+        // Szukamy lewego menu w profilu
         auto menu = this->getChildByIDRecursive("left-menu");
-        if (!menu) return;
+        if (!menu) return true;
 
-        if (menu->getChildByID("hardest-button"_spr)) return;
-
+        // Tworzymy ikonę przycisku
         auto sprite = CCSprite::createWithSpriteFrameName("GJ_demonIcon_001.png");
-        if (!sprite) return;
+        if (!sprite) return true;
         sprite->setScale(1.1f);
 
         auto btn = CCMenuItemExt::createSpriteExtra(
             sprite,
-            [score](CCMenuItemSpriteExtra* sender) {
-                std::string playerName = score->m_userName;
+            [this](CCMenuItemSpriteExtra* sender) {
+                std::string playerName = this->m_score ? this->m_score->m_userName : "Gracz";
                 std::string hardestLevel = "Acropolis (Insane Demon)";
 
                 FLAlertLayer::create(
@@ -33,5 +33,7 @@ class $modify(MyProfilePage, ProfilePage) {
         btn->setID("hardest-button"_spr);
         menu->addChild(btn);
         menu->updateLayout();
+
+        return true;
     }
 };
