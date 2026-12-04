@@ -1,19 +1,20 @@
 {
-	"geode": "6.1.0",
-"gd": {
-    "win": "2.200",
-    "android": "2.200",
-    "mac": "2.200",
-    "ios": "2.200"
-},
-
+	"geode": "2.0.0",
+	"gd": {
+		"win": "2.200",
+		"android": "2.200",
+		"mac": "2.200"
 	},
 	"id": "julasgd.hardest",
 	"name": "Hardest",
 	"version": "v1.0.0",
 	"developer": "JulasGD",
-	"description": "",
-	"dependencies": {
-		"geode.node-ids": ">=v1.23.3"
-	}
+	"description": "Pokazuje najtrudniejszy ukończony poziom w profilu.",
+	"dependencies": [
+		{
+			"id": "geode.node-ids",
+			"version": ">=v1.1.0",
+			"importance": "required"
+		}
+	]
 }
