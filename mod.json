@@ -1,10 +1,12 @@
 {
 	"geode": "6.1.0",
-	"gd": {
-		"win": "2.208",
-		"android": "2.208",
-		"mac": "2.208",
-		"ios": "2.208"
+"gd": {
+    "win": "2.200",
+    "android": "2.200",
+    "mac": "2.200",
+    "ios": "2.200"
+},
+
 	},
 	"id": "julasgd.hardest",
 	"name": "Hardest",
